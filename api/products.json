@@ -1,0 +1,52 @@
+[
+ {
+  "id": 1,
+  "name": "Kemeja Flanel Kotak",
+  "category": "Kemeja",
+  "size": "L",
+  "price": 45000,
+  "stock": 1,
+  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
+  "image": "https://picsum.photos/seed/thrift1/400"
+ },
+ {
+  "id": 2,
+  "name": "Jaket Denim Vintage",
+  "category": "Jaket",
+  "size": "M",
+  "price": 95000,
+  "stock": 1,
+  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
+  "image": "https://picsum.photos/seed/thrift2/400"
+ },
+ {
+  "id": 3,
+  "name": "Kaos Band Retro",
+  "category": "Kaos",
+  "size": "M",
+  "price": 35000,
+  "stock": 1,
+  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
+  "image": "https://picsum.photos/seed/thrift3/400"
+ },
+ {
+  "id": 4,
+  "name": "Celana Chino Krem",
+  "category": "Celana",
+  "size": "30",
+  "price": 60000,
+  "stock": 1,
+  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
+  "image": "https://picsum.photos/seed/thrift4/400"
+ },
+ {
+  "id": 5,
+  "name": "Hoodie Abu Polos",
+  "category": "Jaket",
+  "size": "XL",
+  "price": 75000,
+  "stock": 1,
+  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
+  "image": "https://picsum.photos/seed/thrift5/400"
+ }
+]
