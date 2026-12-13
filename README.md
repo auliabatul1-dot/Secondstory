@@ -20,8 +20,4 @@ Terminal VS Code: `powershell -ExecutionPolicy Bypass -File .\build_apk.ps1`
 
 Hasil: build/app/outputs/flutter-apk/app-release.apk
 
-## Sumber
-Paket pub.dev di atas; gambar contoh dari picsum.photos (ganti dengan foto barang asli).
 
-## Pemakaian AI
-Kode awal dibantu Claude. (Catat prompt dan bagian yang Anda ubah sendiri.)
