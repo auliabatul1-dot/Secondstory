@@ -63,7 +63,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           key: key,
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
-            child: Column(children: [
+            child: Column(spacing: 14, children: [
               TextFormField(
                   controller: name,
                   decoration: const InputDecoration(labelText: 'Nama pemesan'),

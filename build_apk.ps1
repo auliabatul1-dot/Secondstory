@@ -17,7 +17,7 @@ $x = Get-Content $m -Raw
 if ($x -notmatch "android.permission.INTERNET") {
   $x = $x -replace "<application", "<uses-permission android:name=`"android.permission.INTERNET`"/>`r`n    <application"
 }
-$x = $x -replace 'android:label="[^"]*"', 'android:label="Thrift Aulia"'
+$x = $x -replace 'android:label="[^"]*"', 'android:label="Second Story"'
 [IO.File]::WriteAllText($m, $x)
 
 if (-not (Test-Path "lib\firebase_options.dart")) {
@@ -36,5 +36,5 @@ if ($url) {
 
 Run "flutter test"
 Run "flutter build apk --release"
-Copy-Item "build\app\outputs\flutter-apk\app-release.apk" "ThriftAulia_701240076_v1.0.0.apk" -Force
-Write-Host "SELESAI: ThriftAulia_701240076_v1.0.0.apk" -ForegroundColor Green
+Copy-Item "build\app\outputs\flutter-apk\app-release.apk" "SecondStory_701240076_v1.0.0.apk" -Force
+Write-Host "SELESAI: SecondStory_701240076_v1.0.0.apk" -ForegroundColor Green

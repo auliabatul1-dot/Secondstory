@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../widgets/widgets.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -38,28 +39,37 @@ class _AuthScreenState extends State<AuthScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(register ? 'Daftar akun' : 'Masuk ke Thrift Aulia')),
-        body: Form(
-          key: key,
-          child: ListView(padding: const EdgeInsets.all(24), children: [
-            TextFormField(
-                controller: email,
-                keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(labelText: 'Email'),
-                validator: (v) => v!.contains('@') ? null : 'Email tidak valid'),
-            TextFormField(
-                controller: pass,
-                obscureText: true,
-                decoration: const InputDecoration(labelText: 'Kata sandi'),
-                validator: (v) => v!.length >= 6 ? null : 'Minimal 6 karakter'),
-            const SizedBox(height: 24),
-            FilledButton(
-                onPressed: busy ? null : submit,
-                child: Text(register ? 'Daftar' : 'Masuk')),
-            TextButton(
-                onPressed: () => setState(() => register = !register),
-                child: Text(register ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar')),
-          ]),
+        body: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Form(
+                key: key,
+                child: Column(spacing: 14, children: [
+                  ProductImage('images/logo.png', size: 200, radius: 20),
+                  Text(register ? 'Buat akun baru' : 'Masuk untuk mulai belanja'),
+                  const SizedBox(height: 8),
+                  TextFormField(
+                      controller: email,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: const InputDecoration(
+                          labelText: 'Email', prefixIcon: Icon(Icons.email_outlined)),
+                      validator: (v) => v!.contains('@') ? null : 'Email tidak valid'),
+                  TextFormField(
+                      controller: pass,
+                      obscureText: true,
+                      decoration: const InputDecoration(
+                          labelText: 'Kata sandi', prefixIcon: Icon(Icons.lock_outline)),
+                      validator: (v) => v!.length >= 6 ? null : 'Minimal 6 karakter'),
+                  FilledButton(
+                      onPressed: busy ? null : submit, child: Text(register ? 'Daftar' : 'Masuk')),
+                  TextButton(
+                      onPressed: () => setState(() => register = !register),
+                      child: Text(register ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar')),
+                ]),
+              ),
+            ),
+          ),
         ),
       );
 }

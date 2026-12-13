@@ -16,8 +16,27 @@ Future<void> main() async {
       ChangeNotifierProvider(create: (_) => TrxProvider()..load()),
     ],
     child: MaterialApp(
-      title: 'Thrift Aulia',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF2B4C7E)),
+      title: 'Second Story',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1B4332)),
+        scaffoldBackgroundColor: const Color(0xFFFBF5EA),
+        appBarTheme: const AppBarTheme(
+            backgroundColor: Color(0xFFFBF5EA), centerTitle: true, scrolledUnderElevation: 0),
+        inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none)),
+        filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)))),
+        cardTheme: CardThemeData(
+            color: Colors.white,
+            elevation: 0,
+            margin: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+      ),
       home: StreamBuilder<User?>(
         stream: FirebaseAuth.instance.authStateChanges(),
         builder: (_, s) {

@@ -6,8 +6,8 @@
   "size": "L",
   "price": 45000,
   "stock": 1,
-  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
-  "image": "https://picsum.photos/seed/thrift1/400"
+  "description": "Kemeja flanel motif kotak merah-hitam dengan kancing depan. Bahan tebal dan lembut, cocok untuk santai maupun ke kampus.",
+  "image": "images/kemeja_flanel.png"
  },
  {
   "id": 2,
@@ -16,8 +16,8 @@
   "size": "M",
   "price": 95000,
   "stock": 1,
-  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
-  "image": "https://picsum.photos/seed/thrift2/400"
+  "description": "Jaket denim biru bergaya vintage dengan resleting depan dan dua kantong depan. Kuat dan awet dipakai harian.",
+  "image": "images/jaket_denim.png"
  },
  {
   "id": 3,
@@ -26,8 +26,8 @@
   "size": "M",
   "price": 35000,
   "stock": 1,
-  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
-  "image": "https://picsum.photos/seed/thrift3/400"
+  "description": "Kaos hitam dengan sablon petir dalam lingkaran bergaya band retro. Katun nyaman dan adem.",
+  "image": "images/kaos_band.png"
  },
  {
   "id": 4,
@@ -36,8 +36,8 @@
   "size": "30",
   "price": 60000,
   "stock": 1,
-  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
-  "image": "https://picsum.photos/seed/thrift4/400"
+  "description": "Celana chino warna krem potongan lurus dengan dua kantong depan. Mudah dipadukan dengan atasan apa saja.",
+  "image": "images/celana_chino.png"
  },
  {
   "id": 5,
@@ -46,7 +46,7 @@
   "size": "XL",
   "price": 75000,
   "stock": 1,
-  "description": "Baju bekas layak pakai, sudah dicuci. (Ganti dengan kondisi asli barang.)",
-  "image": "https://picsum.photos/seed/thrift5/400"
+  "description": "Hoodie abu-abu polos dengan tudung, tali serut, dan kantong kanguru di depan. Hangat dan tebal.",
+  "image": "images/hoodie_abu.png"
  }
 ]

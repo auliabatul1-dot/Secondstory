@@ -17,6 +17,7 @@ class CartScreen extends StatelessWidget {
           : ListView(children: [
               for (final (p, q) in cart.items)
                 ListTile(
+                  leading: ProductImage(p.image, size: 52),
                   title: Text(p.name),
                   subtitle: Text('${rupiah(p.price)} x $q'),
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [

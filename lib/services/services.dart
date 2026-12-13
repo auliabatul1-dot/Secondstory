@@ -7,7 +7,7 @@ import '../models/models.dart';
 class ApiService {
   // GANTI dengan URL raw products.json di repositori GitHub Anda
   static const url =
-      'https://raw.githubusercontent.com/USERNAME/REPO/main/api/products.json';
+      'https://raw.githubusercontent.com/auliabatul1-dot/thrift_aulia/main/api/products.json';
 
   static Future<List<Product>> fetchProducts() async {
     final res = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 10));
