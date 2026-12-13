@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/services.dart';
 
 class ProductImage extends StatelessWidget {
@@ -25,7 +25,7 @@ class ProductImage extends StatelessWidget {
           height: size ?? double.infinity,
           fit: BoxFit.cover,
           loadingBuilder: (_, child, p) => p == null ? child : placeholder,
-          errorBuilder: (_, __, ___) => placeholder),
+          errorBuilder: (_, _, _) => placeholder),
     );
   }
 }
@@ -57,3 +57,4 @@ class Message extends StatelessWidget {
         ),
       );
 }
+
