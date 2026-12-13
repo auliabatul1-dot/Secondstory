@@ -1,4 +1,4 @@
-package id.ac.uinjambi.si5c.thrift_aulia
+package id.ac.uinjambi.si5c.secondstory
 
 import io.flutter.embedding.android.FlutterActivity
 

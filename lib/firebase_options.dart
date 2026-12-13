@@ -54,7 +54,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDnOPOdwC08lRMSgBdpYOMGd7SJd-JfWMI',
-    appId: '1:870209488311:android:cab35b57e356a31bdf5432',
+    appId: '1:870209488311:android:8558664099be631bdf5432',
     messagingSenderId: '870209488311',
     projectId: 'thrift-aulia-701240076',
     storageBucket: 'thrift-aulia-701240076.firebasestorage.app',

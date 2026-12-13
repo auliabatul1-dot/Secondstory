@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:870209488311:android:8558664099be631bdf5432",
+        "android_client_info": {
+          "package_name": "id.ac.uinjambi.si5c.secondstory"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDnOPOdwC08lRMSgBdpYOMGd7SJd-JfWMI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:870209488311:android:cab35b57e356a31bdf5432",
         "android_client_info": {
           "package_name": "id.ac.uinjambi.si5c.thrift_aulia"
