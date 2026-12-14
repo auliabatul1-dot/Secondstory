@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -58,5 +55,14 @@ class DefaultFirebaseOptions {
     messagingSenderId: '870209488311',
     projectId: 'thrift-aulia-701240076',
     storageBucket: 'thrift-aulia-701240076.firebasestorage.app',
+  );
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyA4QeKZqopBZsHQijHd7LOPZF-PrpAJDLk',
+    appId: '1:870209488311:web:463933c44bafa45edf5432',
+    messagingSenderId: '870209488311',
+    projectId: 'thrift-aulia-701240076',
+    authDomain: 'thrift-aulia-701240076.firebaseapp.com',
+    storageBucket: 'thrift-aulia-701240076.firebasestorage.app',
+    measurementId: 'G-4LQXH4196M',
   );
 }
