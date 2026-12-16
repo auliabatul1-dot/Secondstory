@@ -51,3 +51,4 @@ android/build/
 hs_err_pid*.log
 *.apk
 replay_pid*.log
+google-services.json
