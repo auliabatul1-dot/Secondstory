@@ -69,7 +69,8 @@ Hasil `flutter analyze`:
 
 ## Unduh dan tonton
 
-- APK release: [ISI TAUTAN GITHUB RELEASES / GOOGLE DRIVE]
+- APK release: https://github.com/auliabatul1-dot/uas-mobile-701240076-secondstory/releases/tag/v1.0.0 (github)
+                https://drive.google.com/drive/folders/1ahwupTqNYUrbgHf2hDIJO2WUyksEd3fg?usp=drive_link (google drive)
 - Video penjelasan: [ISI TAUTAN VIDEO]
 
 ## Akun uji
