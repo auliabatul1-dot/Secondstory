@@ -48,3 +48,6 @@ app.*.map.json
 .widget_preview/
 *.apk
 android/build/
+hs_err_pid*.log
+*.apk
+replay_pid*.log
