@@ -20,9 +20,12 @@ class DbService {
   static Database? _db;
   static Future<Database> get db async => _db ??= await openDatabase(
         join(await getDatabasesPath(), 'thrift.db'),
-        version: 1,
+        version: 2,
         onCreate: (d, _) => d.execute(
             'CREATE TABLE trx(id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT, date TEXT, '
-            'items TEXT, total INTEGER, status TEXT, name TEXT, phone TEXT, address TEXT, payment TEXT)'),
+            'items TEXT, total INTEGER, status TEXT, name TEXT, phone TEXT, address TEXT, payment TEXT, user TEXT)'),
+        onUpgrade: (d, old, _) async {
+          if (old < 2) await d.execute("ALTER TABLE trx ADD COLUMN user TEXT DEFAULT ''");
+        },
       );
 }

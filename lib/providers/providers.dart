@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import '../models/models.dart';
 import '../services/services.dart';
@@ -35,6 +36,12 @@ class CartProvider extends ChangeNotifier {
 
 class TrxProvider extends ChangeNotifier {
   List<Trx> list = [];
+  // Pesanan milik pelanggan yang sedang masuk.
+  List<Trx> get mine {
+    final email = FirebaseAuth.instance.currentUser?.email ?? '';
+    return list.where((t) => t.user == email).toList();
+  }
+
   bool loading = false;
   String? error;
 
@@ -59,6 +66,11 @@ class TrxProvider extends ChangeNotifier {
 
   Future<void> finish(int id) async {
     await (await DbService.db).update('trx', {'status': 'Selesai'}, where: 'id = ?', whereArgs: [id]);
+    await load();
+  }
+
+  Future<void> setStatus(int id, String status) async {
+    await (await DbService.db).update('trx', {'status': status}, where: 'id = ?', whereArgs: [id]);
     await load();
   }
 

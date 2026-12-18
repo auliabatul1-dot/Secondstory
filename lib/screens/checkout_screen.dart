@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../models/models.dart';
@@ -43,7 +44,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           name: name.text.trim(),
           phone: phone.text,
           address: address.text.trim(),
-          payment: payment!));
+          payment: payment!,
+          user: FirebaseAuth.instance.currentUser?.email ?? ''));
       cart.clear();
       if (!mounted) return;
       Navigator.of(context).popUntil((r) => r.isFirst);

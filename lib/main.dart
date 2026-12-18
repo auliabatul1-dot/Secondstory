@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'firebase_options.dart';
 import 'providers/providers.dart';
+import 'models/models.dart';
+import 'screens/admin_screen.dart';
 import 'screens/auth_screen.dart';
 import 'screens/home_screen.dart';
 import 'package:flutter/foundation.dart';
@@ -48,7 +50,8 @@ Future<void> main() async {
           if (s.connectionState == ConnectionState.waiting) {
             return const Scaffold(body: Center(child: CircularProgressIndicator()));
           }
-          return s.hasData ? const HomeScreen() : const AuthScreen();
+          if (!s.hasData) return const AuthScreen();
+          return isAdmin(s.data!.email) ? const AdminScreen() : const HomeScreen();
         },
       ),
     ),

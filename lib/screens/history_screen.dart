@@ -27,10 +27,10 @@ class HistoryScreen extends StatelessWidget {
           ? const Center(child: CircularProgressIndicator())
           : t.error != null
               ? Message('Riwayat gagal dimuat.', onRetry: t.load)
-              : t.list.isEmpty
+              : t.mine.isEmpty
                   ? const Message('Belum ada transaksi.')
                   : ListView(children: [
-                      for (final x in t.list)
+                      for (final x in t.mine)
                         ExpansionTile(
                           title: Text('${x.code} (${x.status})'),
                           subtitle: Text('${x.date}, ${rupiah(x.total!)}'),

@@ -15,20 +15,24 @@ class Product {
 
 class Trx {
   final int? id, total;
-  final String code, date, items, status, name, phone, address, payment;
+  final String code, date, items, status, name, phone, address, payment, user;
   const Trx({this.id, required this.code, required this.date, required this.items,
       required this.total, this.status = 'Diproses', required this.name,
-      required this.phone, required this.address, required this.payment});
+      required this.phone, required this.address, required this.payment, this.user = ''});
 
   Map<String, dynamic> toMap() => {'id': id, 'code': code, 'date': date, 'items': items,
       'total': total, 'status': status, 'name': name, 'phone': phone,
-      'address': address, 'payment': payment};
+      'address': address, 'payment': payment, 'user': user};
 
   factory Trx.fromMap(Map<String, dynamic> m) => Trx(
       id: m['id'], code: m['code'], date: m['date'], items: m['items'], total: m['total'],
       status: m['status'], name: m['name'], phone: m['phone'],
-      address: m['address'], payment: m['payment']);
+      address: m['address'], payment: m['payment'], user: m['user'] ?? '');
 }
 
 String rupiah(int n) =>
     'Rp${n.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => '.')}';
+
+// Akun dengan email ini masuk sebagai admin; selain itu sebagai pelanggan.
+const adminEmail = 'admin@gmail.com';
+bool isAdmin(String? email) => (email ?? '').toLowerCase() == adminEmail;
