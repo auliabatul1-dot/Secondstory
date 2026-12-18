@@ -4,11 +4,12 @@ import 'package:provider/provider.dart';
 import '../models/models.dart';
 import '../providers/providers.dart';
 import '../widgets/widgets.dart';
+import 'add_product_screen.dart';
 
 class AdminScreen extends StatelessWidget {
   const AdminScreen({super.key});
 
-  static const statuses = ['Diproses', 'Dikirim', 'Selesai'];
+    static const statuses = ['Diproses', 'Dikirim', 'Selesai', 'Dibatalkan'];
 
   Future<void> confirmDelete(BuildContext context, int id) async {
     final provider = context.read<TrxProvider>();
@@ -24,13 +25,22 @@ class AdminScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.watch<TrxProvider>();
-    final income = t.list.fold<int>(0, (s, x) => s + (x.total ?? 0));
-    final open = t.list.where((x) => x.status != 'Selesai').length;
+        final income = t.list
+        .where((x) => x.status != 'Dibatalkan')
+        .fold<int>(0, (s, x) => s + (x.total ?? 0));
+    final open = t.list.where((x) => x.status != 'Selesai' && x.status != 'Dibatalkan').length;
+    
     return Scaffold(
       appBar: AppBar(title: const Text('Panel Admin'), actions: [
         IconButton(onPressed: t.load, icon: const Icon(Icons.refresh)),
         IconButton(onPressed: () => FirebaseAuth.instance.signOut(), icon: const Icon(Icons.logout)),
       ]),
+          floatingActionButton: FloatingActionButton.extended(
+      onPressed: () => Navigator.push(
+          context, MaterialPageRoute(builder: (_) => const AddProductScreen())),
+      icon: const Icon(Icons.add),
+      label: const Text('Tambah produk'),
+    ),
       body: t.loading
           ? const Center(child: CircularProgressIndicator())
           : t.error != null

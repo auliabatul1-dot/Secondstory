@@ -16,12 +16,12 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late Future<List<Product>> products = ApiService.fetchProducts();
+    late Future<List<Product>> products = ApiService.fetchAll();
   String query = '', category = 'Semua';
 
   void open(Widget page) => Navigator.push(context, MaterialPageRoute(builder: (_) => page));
   void reload() => setState(() {
-        products = ApiService.fetchProducts();
+                products = ApiService.fetchAll();
       });
 
   @override
