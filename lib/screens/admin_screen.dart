@@ -5,6 +5,7 @@ import '../models/models.dart';
 import '../providers/providers.dart';
 import '../widgets/widgets.dart';
 import 'add_product_screen.dart';
+import 'manage_products_screen.dart';
 
 class AdminScreen extends StatelessWidget {
   const AdminScreen({super.key});
@@ -32,6 +33,12 @@ class AdminScreen extends StatelessWidget {
     
     return Scaffold(
       appBar: AppBar(title: const Text('Panel Admin'), actions: [
+       IconButton(
+  tooltip: 'Kelola produk',
+  onPressed: () => Navigator.push(context,
+      MaterialPageRoute(builder: (_) => const ManageProductsScreen())),
+  icon: const Icon(Icons.inventory_2_outlined),
+),
         IconButton(onPressed: t.load, icon: const Icon(Icons.refresh)),
         IconButton(onPressed: () => FirebaseAuth.instance.signOut(), icon: const Icon(Icons.logout)),
       ]),

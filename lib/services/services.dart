@@ -63,6 +63,7 @@ class LocalProducts {
             description: m['description'] as String,
             image: m['image'] as String))
         .toList();
+        
   }
 
   static Future<void> add({
@@ -83,5 +84,9 @@ class LocalProducts {
       'description': description,
       'image': image,
     });
+  }
+    static Future<void> delete(int productId) async {
+    await (await DbService.db).delete('products',
+        where: 'id = ?', whereArgs: [productId - idOffset]);
   }
 }

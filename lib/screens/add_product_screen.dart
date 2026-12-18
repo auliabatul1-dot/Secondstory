@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../services/services.dart';
+import '../widgets/widgets.dart';
+import 'package:thrift_aulia/utils/gambar_helper.dart';
 
 class AddProductScreen extends StatefulWidget {
   const AddProductScreen({super.key});
@@ -16,13 +18,13 @@ class _AddProductScreenState extends State<AddProductScreen> {
   final _price = TextEditingController();
   final _stock = TextEditingController();
   final _desc = TextEditingController();
-  final _image = TextEditingController();
+  String? _gambar; // path foto yang dipilih dari galeri
   String _category = categories.first;
   bool _saving = false;
 
   @override
   void dispose() {
-    for (final c in [_name, _size, _price, _stock, _desc, _image]) {
+    for (final c in [_name, _size, _price, _stock, _desc]) {
       c.dispose();
     }
     super.dispose();
@@ -36,6 +38,11 @@ class _AddProductScreenState extends State<AddProductScreen> {
     if (n == null) return '$label harus berupa angka';
     if (n < 1) return '$label minimal 1';
     return null;
+  }
+
+  Future<void> _pilihFoto() async {
+    final hasil = await pilihGambar();
+    if (hasil != null) setState(() => _gambar = hasil);
   }
 
   Future<void> _save() async {
@@ -52,7 +59,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
         price: int.parse(_price.text.trim()),
         stock: int.parse(_stock.text.trim()),
         description: _desc.text.trim(),
-        image: _image.text.trim(),
+        image: _gambar ?? '',
       );
       messenger.showSnackBar(const SnackBar(content: Text('Produk berhasil ditambahkan.')));
       nav.pop();
@@ -109,10 +116,22 @@ class _AddProductScreenState extends State<AddProductScreen> {
             validator: (v) => _required(v, 'Deskripsi'),
           ),
           const SizedBox(height: 12),
-          TextFormField(
-            controller: _image,
-            decoration: const InputDecoration(labelText: 'Gambar (opsional, mis. images/hoodie_abu.png)'),
+          OutlinedButton.icon(
+            onPressed: _saving ? null : _pilihFoto,
+            icon: const Icon(Icons.photo_library_outlined),
+            label: Text(_gambar == null ? 'Pilih foto dari galeri' : 'Ganti foto'),
           ),
+          if (_gambar != null) ...[
+            const SizedBox(height: 12),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SizedBox(
+                height: 180,
+                width: double.infinity,
+                child: ProductImage(_gambar!, radius: 0),
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
           FilledButton(
             onPressed: _saving ? null : _save,

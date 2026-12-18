@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import '../services/services.dart';
 
@@ -13,20 +16,32 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final w = size ?? double.infinity;
     final placeholder = Container(
-        width: size ?? double.infinity,
-        height: size ?? double.infinity,
+        width: w,
+        height: w,
         color: const Color(0xFFE6DDCF),
         child: const Icon(Icons.checkroom, color: Colors.black38));
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(radius),
-      child: Image.network(full,
-          width: size ?? double.infinity,
-          height: size ?? double.infinity,
-          fit: BoxFit.cover,
+
+    Widget img;
+    if (url.startsWith('data:')) {
+      // foto dari galeri di versi web (base64)
+      img = Image.memory(base64Decode(url.split(',').last),
+          width: w, height: w, fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => placeholder);
+    } else if (!kIsWeb && url.startsWith('/')) {
+      // foto dari galeri di HP (path file lokal)
+      img = Image.file(File(url),
+          width: w, height: w, fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => placeholder);
+    } else {
+      // gambar dari REST API (GitHub)
+      img = Image.network(full,
+          width: w, height: w, fit: BoxFit.cover,
           loadingBuilder: (_, child, p) => p == null ? child : placeholder,
-          errorBuilder: (_, _, _) => placeholder),
-    );
+          errorBuilder: (_, _, _) => placeholder);
+    }
+    return ClipRRect(borderRadius: BorderRadius.circular(radius), child: img);
   }
 }
 
@@ -57,4 +72,3 @@ class Message extends StatelessWidget {
         ),
       );
 }
-
